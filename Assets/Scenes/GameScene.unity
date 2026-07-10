@@ -1773,6 +1773,10 @@ PrefabInstance:
       value: 3.5
       objectReference: {fileID: 0}
     - target: {fileID: 1806180247922395966, guid: 64382ed2155974e408da920d7df2439b, type: 3}
+      propertyPath: comboTextPrefab
+      value: 
+      objectReference: {fileID: 5449618518491612997, guid: 6e2823a9a62013f41bc4912f4912b3a4, type: 3}
+    - target: {fileID: 1806180247922395966, guid: 64382ed2155974e408da920d7df2439b, type: 3}
       propertyPath: 'fails.Array.data[0]'
       value: 
       objectReference: {fileID: 506325587}

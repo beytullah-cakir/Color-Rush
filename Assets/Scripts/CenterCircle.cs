@@ -6,9 +6,6 @@ public class CenterCircle : MonoBehaviour
     public bool isRight, isLeft;
     public float rotateSpeed;
 
-    void Start()
-    {
-    }
 
 
     void Update()

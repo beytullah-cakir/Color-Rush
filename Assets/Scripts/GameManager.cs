@@ -17,12 +17,21 @@ public class GameManager : MonoBehaviour
     public List<GameObject> fails;
     public int failsCount;
     
+    [Header("Combo Settings")]
+    public GameObject comboTextPrefab;
+    public int comboCount;
+    
     [SerializeField] private int _score;
     public int score
     {
         get { return _score; }
         set
         {
+            if (value > _score)
+            {
+                comboCount++;
+                SpawnComboText(comboCount);
+            }
             _score = value;
             if (UIManager.Instance != null)
             {
@@ -96,9 +105,28 @@ public class GameManager : MonoBehaviour
     public void ManageFails()
     {
         failsCount--;
+        comboCount = 0; // Reset combo on fail
         AudioManager.Instance.PlaySound("Error");
         if (failsCount == 0) GameOver();
         fails[failsCount].SetActive(false);
+    }
+
+    private void SpawnComboText(int currentCombo)
+    {
+        
+        GameObject go = Instantiate(comboTextPrefab, Vector3.zero, Quaternion.identity);
+        go.SetActive(true); // Force activate in case prefab is disabled
+
+
+        ComboText ct = go.GetComponent<ComboText>();
+        if (ct != null)
+        {
+            ct.Setup(currentCombo);
+        }
+        else
+        {
+            Debug.LogError("SpawnComboText: Instantiated prefab does not have a ComboText script component!");
+        }
     }
 
     public void RestartGame()
