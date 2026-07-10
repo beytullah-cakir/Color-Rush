@@ -29,20 +29,25 @@ public class FloatingCircle : MonoBehaviour
     }
 
 
-    void CheckColor(GameObject other)
+    void CheckColor(SpriteRenderer otherSR)
     {
-        otherColor = other.GetComponent<SpriteRenderer>().color;
+        otherColor = otherSR.color;
         if (thisColor.color == otherColor) GameManager.Instance.score++;
         else GameManager.Instance.ManageFails();
-       
     }
 
     private void OnTriggerEnter2D(Collider2D other)
     {
-        CheckColor(other.gameObject);
-        Instantiate(particle, transform.position, Quaternion.identity);
-        AudioManager.Instance.PlaySound("Break");
-        Destroy(gameObject);
+        // Avoid collision between multiple floating circles
+        if (other.GetComponent<FloatingCircle>() != null) return;
+
+        if (other.TryGetComponent<SpriteRenderer>(out SpriteRenderer otherSR))
+        {
+            CheckColor(otherSR);
+            Instantiate(particle, transform.position, Quaternion.identity);
+            AudioManager.Instance.PlaySound("Break");
+            Destroy(gameObject);
+        }
     }
 
     

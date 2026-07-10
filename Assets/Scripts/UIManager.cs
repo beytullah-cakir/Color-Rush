@@ -16,13 +16,22 @@ public class UIManager : MonoBehaviour
     
     void Start()
     {
-        
+        if (GameManager.Instance != null)
+        {
+            UpdateScoreText(GameManager.Instance.score);
+        }
+        else
+        {
+            UpdateScoreText(0);
+        }
     }
 
-    // Update is called once per frame
-    void Update()
+    public void UpdateScoreText(int newScore)
     {
-        scoreInGame.text = $"Score: {GameManager.Instance.score}";
+        if (scoreInGame != null)
+        {
+            scoreInGame.text = $"Score: {newScore}";
+        }
     }
 
 

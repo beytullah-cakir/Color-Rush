@@ -16,7 +16,20 @@ public class GameManager : MonoBehaviour
     public List<SpriteRenderer> circleSprites;
     public List<GameObject> fails;
     public int failsCount;
-    public int score;
+    
+    [SerializeField] private int _score;
+    public int score
+    {
+        get { return _score; }
+        set
+        {
+            _score = value;
+            if (UIManager.Instance != null)
+            {
+                UIManager.Instance.UpdateScoreText(_score);
+            }
+        }
+    }
 
     public static GameManager Instance;
 
@@ -35,9 +48,19 @@ public class GameManager : MonoBehaviour
     void SetColors()
     {
         List<Color> shuffledColors = new List<Color>(allColors);
-        for (int i = 0; i < shuffledColors.Count; i++)
+        
+        // Fisher-Yates Shuffle Algorithm to randomize colors
+        for (int i = shuffledColors.Count - 1; i > 0; i--)
         {
-            
+            int rnd = Random.Range(0, i + 1);
+            Color temp = shuffledColors[i];
+            shuffledColors[i] = shuffledColors[rnd];
+            shuffledColors[rnd] = temp;
+        }
+
+        int count = Mathf.Min(shuffledColors.Count, circleSprites.Count);
+        for (int i = 0; i < count; i++)
+        {
             circleSprites[i].color = shuffledColors[i];
             currentColors.Add(shuffledColors[i]);
         }

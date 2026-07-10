@@ -29,14 +29,20 @@ public class CenterCircle : MonoBehaviour
         if (Input.touchCount > 0)
         {
             Touch touch = Input.GetTouch(0);
-            if (touch.phase == TouchPhase.Stationary)
+            if (touch.phase == TouchPhase.Stationary || touch.phase == TouchPhase.Moved)
             {
-                isRight = Input.GetTouch(0).position.x > Screen.width / 2;
-                isLeft = Input.GetTouch(0).position.x < Screen.width / 2;
+                isRight = touch.position.x > Screen.width / 2f;
+                isLeft = touch.position.x < Screen.width / 2f;
             }
 
-            if (touch.phase == TouchPhase.Ended) isRight = isLeft = false;
-            
+            if (touch.phase == TouchPhase.Ended || touch.phase == TouchPhase.Canceled)
+            {
+                isRight = isLeft = false;
+            }
+        }
+        else
+        {
+            isRight = isLeft = false;
         }
     }
 }
