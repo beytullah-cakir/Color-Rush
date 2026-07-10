@@ -138,9 +138,58 @@ public class GameManager : MonoBehaviour
 
     private void GameOver()
     {
-        UIManager.Instance.gameOverUI.SetActive(true);
-        UIManager.Instance.scoreInGameOver.text = $"Score \n {score}";
-        AudioManager.Instance.PlaySound("GameOver");
+        Time.timeScale = 0; // Pause game immediately to stop spawning and object movement during ads
+        
+        // Show interstitial ad before bringing up the GameOver UI
+        if (AdManager.Instance != null)
+        {
+            AdManager.Instance.ShowInterstitialAd(() =>
+            {
+                ShowGameOverUI();
+            });
+        }
+        else
+        {
+            ShowGameOverUI();
+        }
+    }
+
+    private void ShowGameOverUI()
+    {
+        if (UIManager.Instance == null)
+        {
+            Debug.LogError("GameManager: UIManager.Instance is null! Cannot show GameOver UI.");
+            Time.timeScale = 0;
+            return;
+        }
+
+        if (UIManager.Instance.gameOverUI != null)
+        {
+            UIManager.Instance.gameOverUI.SetActive(true);
+        }
+        else
+        {
+            Debug.LogError("GameManager: UIManager.Instance.gameOverUI is null! Please assign it in the UIManager inspector.");
+        }
+
+        if (UIManager.Instance.scoreInGameOver != null)
+        {
+            UIManager.Instance.scoreInGameOver.text = $"Score \n {score}";
+        }
+        else
+        {
+            Debug.LogError("GameManager: UIManager.Instance.scoreInGameOver is null! Please assign it in the UIManager inspector.");
+        }
+
+        if (AudioManager.Instance != null)
+        {
+            AudioManager.Instance.PlaySound("GameOver");
+        }
+        else
+        {
+            Debug.LogWarning("GameManager: AudioManager.Instance is null! Cannot play GameOver sound.");
+        }
+
         Time.timeScale = 0;
     }
 

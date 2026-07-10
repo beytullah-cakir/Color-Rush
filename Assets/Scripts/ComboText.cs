@@ -19,6 +19,21 @@ public class ComboText : MonoBehaviour
         tmpText = GetComponentInChildren<TextMeshPro>();
         tmpTextUGUI = GetComponentInChildren<TextMeshProUGUI>();
         
+        if (tmpText != null)
+        {
+            startColor = tmpText.color;
+            Debug.Log($"ComboText: Found TextMeshPro on {gameObject.name}");
+        }
+        else if (tmpTextUGUI != null)
+        {
+            startColor = tmpTextUGUI.color;
+            tmpTextUGUI.raycastTarget = false; // Disable raycast target to prevent blocking UI buttons
+            Debug.Log($"ComboText: Found TextMeshProUGUI on {gameObject.name} and disabled Raycast Target");
+        }
+        else
+        {
+            Debug.LogWarning($"ComboText: No TextMeshPro or TextMeshProUGUI found on {gameObject.name} or its children!");
+        }
     }
 
     public void Setup(int comboVal)
@@ -33,6 +48,7 @@ public class ComboText : MonoBehaviour
         {
             tmpTextUGUI.text = comboStr;
             startColor = tmpTextUGUI.color;
+            tmpTextUGUI.raycastTarget = false; // Disable raycast target to prevent blocking UI buttons
         }
         else
         {
@@ -48,6 +64,7 @@ public class ComboText : MonoBehaviour
             {
                 tmpTextUGUI.text = comboStr;
                 startColor = tmpTextUGUI.color;
+                tmpTextUGUI.raycastTarget = false; // Disable raycast target to prevent blocking UI buttons
             }
         }
     }
