@@ -172,9 +172,26 @@ public class GameManager : MonoBehaviour
             Debug.LogError("GameManager: UIManager.Instance.gameOverUI is null! Please assign it in the UIManager inspector.");
         }
 
-        if (UIManager.Instance.scoreInGameOver != null)
+        if (UIManager.Instance.scoreInGameOver != null || UIManager.Instance.highScoreInGameOver != null)
         {
-            UIManager.Instance.scoreInGameOver.text = $"Score \n {score}";
+            int highScore = PlayerPrefs.GetInt("HighScore", 0);
+
+            if (score > highScore)
+            {
+                highScore = score;
+                PlayerPrefs.SetInt("HighScore", score);
+                PlayerPrefs.Save();
+            }
+
+            if (UIManager.Instance.scoreInGameOver != null)
+            {
+                UIManager.Instance.scoreInGameOver.text = $"Score: {score}";
+            }
+
+            if (UIManager.Instance.highScoreInGameOver != null)
+            {
+                UIManager.Instance.highScoreInGameOver.text = $"High Score: {highScore}";
+            }
         }
         else
         {

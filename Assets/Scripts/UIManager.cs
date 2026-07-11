@@ -4,7 +4,7 @@ using UnityEngine;
 public class UIManager : MonoBehaviour
 {
     public GameObject gameOverUI;
-    public TextMeshProUGUI scoreInGame,scoreInGameOver;
+    public TextMeshProUGUI scoreInGame, scoreInGameOver, highScoreInGameOver;
     
     public static UIManager Instance;
 
